@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FolioPlay - スマホ＆PC統合ファイラー＆高機能ループ再生</title>
+  <meta name="description" content="自宅Wi-FiでスマホのデータをWindows PCへ安全に自動整理・バックアップ。PC内＆スマホ内の動画・音声をA-B区間ループやランダム枠メドレーで自由に再生できるプライベートクラウドアプリ。" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    :root {
+      --bg: #0b1026;
+      --surface: #131b3a;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1d2b64 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand img { width: 44px; height: 44px; border-radius: 11px; }
+    .brand span { font-size: 20px; font-weight: 800; letter-spacing: 0.02em; }
+    .nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav a:hover { color: var(--text); }
+    .lang-btn {
+      background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 999px;
+      padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px;
+      align-items: center; padding: 48px 0 36px;
+    }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; text-align: center; } }
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14); color: var(--ok);
+      font-size: 12px; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.22; margin: 0 0 14px; }
+    .lead { color: var(--muted); font-size: 16px; margin: 0 0 24px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 760px) { .cta-row { justify-content: center; } }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #081226;
+    }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.04);
+    }
+    .hero-art { display: flex; justify-content: center; }
+    .hero-art img {
+      width: 240px; height: 240px; border-radius: 48px;
+      box-shadow: 0 24px 64px rgba(56, 189, 248, 0.25);
+    }
+    .section-title { font-size: 22px; margin: 40px 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .download-box {
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(129,140,248,0.12));
+      border: 1px solid rgba(56,189,248,0.32); border-radius: 18px;
+      padding: 24px; margin-top: 28px;
+    }
+    .note {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.65); font-size: 13px; color: var(--muted);
+    }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .price { font-size: 28px; font-weight: 800; color: var(--text); margin: 6px 0; }
+    footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="FolioPlay" />
+        <span>FolioPlay</span>
+      </a>
+      <nav class="nav">
+        <a href="#features" data-ja="機能" data-en="Features">機能</a>
+        <a href="#pc-download" data-ja="PC版ダウンロード" data-en="PC Receiver">PC版ダウンロード</a>
+        <a href="#pricing" data-ja="料金" data-en="Pricing">料金</a>
+        <a href="./privacy.html" data-ja="プライバシーポリシー" data-en="Privacy Policy">プライバシーポリシー</a>
+        <button class="lang-btn" id="langToggle" type="button">English</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill" data-ja="14日間無料体験（クレカ不要）・12言語対応" data-en="14-Day Free Trial (No Card) · 12 Languages">14日間無料体験（クレカ不要）・12言語対応</span>
+        <h1 data-ja="スマホとPCをひとつに。整理・バックアップ・こだわりループ再生。" data-en="Phone & PC Unified. Safe Wi-Fi Backup, Filer & Precision Loop Player.">スマホとPCをひとつに。整理・バックアップ・こだわりループ再生。</h1>
+        <p class="lead" data-ja="自宅Wi-FiでスマホのデータをWindows PCへSHA-256検証付きで自動整理。PC内とスマホ内の動画・音声を、A-B区間ループ・ランダム枠メドレー・0.1〜3.0倍速で思いのままに再生できます。" data-en="Automatically organize phone files to your Windows PC over Wi-Fi with SHA-256 verification. Browse & stream both phone and PC media with A-B section loops, random-slot medleys, and 0.1x–3.0x speed.">自宅Wi-FiでスマホのデータをWindows PCへSHA-256検証付きで自動整理。PC内とスマホ内の動画・音声を、A-B区間ループ・ランダム枠メドレー・0.1〜3.0倍速で思いのままに再生できます。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#pc-download" data-ja="💻 Windows PC版（無料）を入手" data-en="💻 Get Windows PC Receiver (Free)">💻 Windows PC版（無料）を入手</a>
+          <a class="btn btn-outline" href="#pricing" data-ja="📱 Android版（Google Play）" data-en="📱 Android App (Google Play)">📱 Android版（Google Play）</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="./icon.png" alt="FolioPlay App Icon" />
+      </div>
+    </section>
+
+    <h2 class="section-title" id="features" data-ja="主な機能" data-en="Key Features">主な機能</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 data-ja="🔒 SHA-256検証＆一括ゴミ箱移動" data-en="🔒 SHA-256 Verified Safe Backup">🔒 SHA-256検証＆一括ゴミ箱移動</h3>
+        <p data-ja="PC側でデータ完全一致を確認したファイルだけをスマホ標準のゴミ箱へ1タップ移動。外部クラウドを一切使わず自宅Wi-Fi内で完結します。" data-en="Only files verified byte-for-byte with SHA-256 on your PC are queued for one-tap Trash cleanup. 100% local Wi-Fi—zero external servers.">PC側でデータ完全一致を確認したファイルだけをスマホ標準のゴミ箱へ1タップ移動。外部クラウドを一切使わず自宅Wi-Fi内で完結します。</p>
+      </div>
+      <div class="card">
+        <h3 data-ja="📂 スマホ＆PC 統合ファイラー" data-en="📂 Unified Phone & PC Filer">📂 スマホ＆PC 統合ファイラー</h3>
+        <p data-ja="スマホ内のデータもPC内の保存データも1アプリで閲覧・検索・フォルダ作成・保存先変更。スマホ容量を使わずPC動画をそのままストリーミング再生。" data-en="Browse, search, create folders, and move files across both your phone and PC library in one app—stream PC videos directly without using phone storage.">スマホ内のデータもPC内の保存データも1アプリで閲覧・検索・フォルダ作成・保存先変更。スマホ容量を使わずPC動画をそのままストリーミング再生。</p>
+      </div>
+      <div class="card">
+        <h3 data-ja="🔁 A-B区間ループ＆ランダム枠メドレー" data-en="🔁 A-B Loops & Random-Slot Medleys">🔁 A-B区間ループ＆ランダム枠メドレー</h3>
+        <p data-ja="好きな区間だけを集めた非破壊クリップ集や、実ファイル切り出し保存に対応。「1〜4は固定、5はE〜Gからランダム」のような毎周再抽選ループも組めます。" data-en="Save non-destructive A-B clip medleys or export trimmed files. Build playlists with fixed slots plus random pools that re-roll every round.">好きな区間だけを集めた非破壊クリップ集や、実ファイル切り出し保存に対応。「1〜4は固定、5はE〜Gからランダム」のような毎周再抽選ループも組めます。</p>
+      </div>
+      <div class="card">
+        <h3 data-ja="⚡ 0.1〜3.0倍速・全画面・カスタムサムネ" data-en="⚡ 0.1x–3.0x Speed, Fullscreen & Custom Covers">⚡ 0.1〜3.0倍速・全画面・カスタムサムネ</h3>
+        <p data-ja="0.05刻み・数値直接指定の再生速度、縦横＆全画面切替、動画の好きな場面をサムネ指定、音声へのカバー画像追加、画面オフ再生に対応。" data-en="Fine-grained 0.1x–3.0x speed, portrait/landscape fullscreen, video frame thumbnails, custom audio cover art, and screen-off background audio.">0.05刻み・数値直接指定の再生速度、縦横＆全画面切替、動画の好きな場面をサムネ指定、音声へのカバー画像追加、画面オフ再生に対応。</p>
+      </div>
+    </div>
+
+    <div class="download-box" id="pc-download">
+      <h2 style="margin-top:0;" data-ja="Windows PC用レシーバーソフト（無料）" data-en="Windows PC Receiver (Free)">Windows PC用レシーバーソフト（無料）</h2>
+      <p style="color:var(--muted);margin-top:0;" data-ja="Windows 10 / 11（64bit）対応・単一実行ファイル（FolioPlay.exe）。インストール不要でダブルクリックするだけで起動し、QRコードでスマホとペアリングできます。" data-en="For Windows 10 / 11 (64-bit). Single standalone executable (FolioPlay.exe)—no installer needed. Launch and scan the QR code from your phone.">Windows 10 / 11（64bit）対応・単一実行ファイル（FolioPlay.exe）。インストール不要でダブルクリックするだけで起動し、QRコードでスマホとペアリングできます。</p>
+      <div class="cta-row">
+        <!-- Replace the href below with your GitHub Releases URL once uploaded -->
+        <a class="btn btn-primary" href="https://github.com/Riio-ASteRism/FolioPlay/releases/latest" target="_blank" rel="noopener" data-ja="⬇ FolioPlay.exe をダウンロード（GitHub Releases）" data-en="⬇ Download FolioPlay.exe (GitHub Releases)">⬇ FolioPlay.exe をダウンロード（GitHub Releases）</a>
+      </div>
+      <div class="note" data-ja="※ Windows で「Windows によって PC が保護されました（SmartScreen）」と表示された場合は、「詳細情報」→「実行」をクリックして起動してください。初回起動時にファイアウォール警告が出たら「プライベート ネットワーク」にチェックを入れて許可してください。" data-en="Note: If Windows SmartScreen appears on first launch, click 'More info' → 'Run anyway'. When Windows Firewall prompts, allow access on 'Private networks'.">
+        ※ Windows で「Windows によって PC が保護されました（SmartScreen）」と表示された場合は、「詳細情報」→「実行」をクリックして起動してください。初回起動時にファイアウォール警告が出たら「プライベート ネットワーク」にチェックを入れて許可してください。
+      </div>
+    </div>
+
+    <h2 class="section-title" id="pricing" data-ja="シンプルな料金プラン" data-en="Simple Pricing">シンプルな料金プラン</h2>
+    <div class="pricing-grid">
+      <div class="card">
+        <h3 data-ja="無料プラン（ずっと無料）" data-en="Free Tier (Forever)">無料プラン（ずっと無料）</h3>
+        <div class="price">¥0</div>
+        <p data-ja="PC内・スマホ内のフォルダ閲覧、画像拡大表示、単発の動画・音声再生は期間無制限で無料。さらに初回14日間は全Pro機能をクレカ不要でお試しいただけます。" data-en="Browse PC & phone folders, zoom images, and play single videos/audio free forever. Includes a 14-day full Pro trial with no card required.">PC内・スマホ内のフォルダ閲覧、画像拡大表示、単発の動画・音声再生は期間無制限で無料。さらに初回14日間は全Pro機能をクレカ不要でお試しいただけます。</p>
+      </div>
+      <div class="card">
+        <h3 data-ja="Pro 月額プラン" data-en="Pro Monthly">Pro 月額プラン</h3>
+        <div class="price">¥120 <span style="font-size:14px;color:var(--muted);">/ 月</span></div>
+        <p data-ja="スケジュール自動転送・手動一括転送・一括ゴミ箱移動・A-Bループ・ランダム枠連続再生・クリップ保存・共有送信・PC逆送信をすべて開放。" data-en="Unlocks scheduled auto-backup, batch sync & Trash, A-B loops, random-slot playlists, clip export, Share-to-PC, and PC reverse send.">スケジュール自動転送・手動一括転送・一括ゴミ箱移動・A-Bループ・ランダム枠連続再生・クリップ保存・共有送信・PC逆送信をすべて開放。</p>
+      </div>
+      <div class="card" style="border-color: var(--accent);">
+        <h3 data-ja="Pro 買い切り・永久版（おすすめ）" data-en="Pro Lifetime (Best Value)">Pro 買い切り・永久版（おすすめ）</h3>
+        <div class="price">¥450 <span style="font-size:14px;color:var(--muted);">/ 買い切り</span></div>
+        <p data-ja="一度のお支払いで追加料金なし。約4ヶ月分の料金でずっとすべてのPro機能をご利用いただけます。" data-en="One-time payment—unlock every Pro feature permanently with no recurring fees.">一度のお支払いで追加料金なし。約4ヶ月分の料金でずっとすべてのPro機能をご利用いただけます。</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>© 2026 FolioPlay</span>
+      <div>
+        <a href="./privacy.html" data-ja="プライバシーポリシー" data-en="Privacy Policy">プライバシーポリシー</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let currentLang = "ja";
+    const btn = document.getElementById("langToggle");
+    btn.addEventListener("click", () => {
+      currentLang = currentLang === "ja" ? "en" : "ja";
+      document.documentElement.lang = currentLang;
+      btn.textContent = currentLang === "ja" ? "English" : "日本語";
+      document.querySelectorAll("[data-ja]").forEach((el) => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+    });
+  </script>
+</body>
+</html>
