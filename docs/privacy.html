@@ -36,34 +36,35 @@
       <p class="meta">最終更新日 / Last Updated: 2026-12-16</p>
 
       <h2>日本語（Japanese）</h2>
-      <p><strong>FolioPlay</strong>（以下「本アプリ」）は、ユーザーのプライバシーを最優先に設計されたローカルファイル管理・Wi-Fiバックアップ・メディア再生アプリケーションです。</p>
+      <p><strong>FolioPlay</strong>（以下「本アプリ」）は、ユーザーのプライバシーを最優先に設計されたローカルファイル管理・Wi-Fiバックアップ・メディア再生アプリケーションです（Android / iOS 対応）。</p>
       <ul>
         <li><strong>ユーザーのファイル・メディアについて：</strong>本アプリは、端末内の写真・動画・音声・ドキュメントを開発者または第三者の外部サーバーへ一切送信・収集しません。転送およびストリーミングは、同一ローカルWi-Fi上のユーザー自身が管理するWindows PC（FolioPlay PCレシーバー）との間でのみ直接行われます。</li>
-        <li><strong>位置情報・Wi-Fi SSIDについて：</strong>本アプリは位置情報権限を要求せず、位置情報やWi-Fi SSIDを収集しません。</li>
-        <li><strong>課金情報について：</strong>Pro版（月額サブスクリプション <code>pro_monthly</code>・買い切りライセンス <code>pro_lifetime</code>）の決済は Google Play Billing（および将来的な Apple App Store）により安全に処理されます。開発者がクレジットカード番号等の決済情報を直接取得・保存することはありません。</li>
+        <li><strong>位置情報・Wi-Fi SSID・トラッキングについて：</strong>本アプリは位置情報権限を要求せず、位置情報やWi-Fi SSIDを収集しません。また、広告IDの取得や第三者へのトラッキング（App Tracking Transparency 対象行為）も一切行いません。</li>
+        <li><strong>課金情報について：</strong>Pro版（月額サブスクリプション <code>pro_monthly</code>・買い切りライセンス <code>pro_lifetime</code>）の決済および購入の復元は、Google Play Billing または Apple App Store（アプリ内課金）により安全に処理されます。開発者がクレジットカード番号等の決済情報を直接取得・保存することはありません。</li>
         <li><strong>端末権限の利用目的：</strong>
           <ul>
-            <li>メディア読み取り権限（<code>READ_MEDIA_IMAGES</code> / <code>READ_MEDIA_VIDEO</code> / <code>READ_MEDIA_AUDIO</code> 等）：アプリ内での一覧閲覧・再生・ローカルWi-Fiバックアップ・SHA-256検証後のゴミ箱移動のみに使用します。</li>
-            <li>ローカルネットワーク・Wi-Fi状態：同一Wi-Fi上のペアリング済みPC自動発見（mDNS / UDP）および直接通信のみに使用します。</li>
-            <li>通知・フォアグラウンドサービス：転送進行表示・完了通知・画面オフ時の音声バックグラウンド再生維持のために使用します。</li>
+            <li>メディア・写真ライブラリ読み取り権限（Android: <code>READ_MEDIA_IMAGES</code> / <code>READ_MEDIA_VIDEO</code> / <code>READ_MEDIA_AUDIO</code> 等、iOS: 写真ライブラリ・ファイルアクセス）：アプリ内での一覧閲覧・再生・ローカルWi-Fiバックアップ・ユーザー承認後の整理のみに使用します。</li>
+            <li>ローカルネットワーク・Wi-Fi状態（iOS ローカルネットワーク権限 / Bonjour・mDNS / UDP）：同一Wi-Fi上のペアリング済みPC自動発見および直接通信のみに使用します。</li>
+            <li>通知・バックグラウンド実行：転送進行表示・完了通知・画面オフ時の音声バックグラウンド再生維持のために使用します。</li>
           </ul>
         </li>
-        <li><strong>データの保存と削除：</strong>設定・処理履歴・お気に入りクリップ集はすべてユーザーの端末内（ローカルストレージ）にのみ保存されます。アプリをアンインストールすると端末内のアプリデータはすべて削除されます。</li>
-        <li><strong>お問い合わせ：</strong>Google Play ストア掲載ページのデベロッパー連絡先メールアドレスまでご連絡ください。</li>
+        <li><strong>データの保存と削除：</strong>設定・処理履歴・お気に入りクリップ集はすべてユーザーの端末内（ローカルストレージ）にのみ保存されます。アプリをアンインストールすると端末内のアプリデータはすべて削除されます。アカウント登録は不要であり、開発者サーバー上にユーザーデータは保存されません。</li>
+        <li><strong>お問い合わせ・サポート：</strong>Google Play / Apple App Store 掲載ページのデベロッパー連絡先、または <a href="https://github.com/Riio-ASteRism/FolioPlay/issues" target="_blank" rel="noopener">GitHub サポートページ</a> よりご連絡ください。</li>
       </ul>
 
       <hr style="border:0;border-top:1px solid rgba(148,163,184,0.2);margin:28px 0;" />
 
       <h2>English</h2>
-      <p><strong>FolioPlay</strong> ("the App") is a local file organizer, Wi-Fi PC backup utility, and media player designed with a strict privacy-first architecture.</p>
+      <p><strong>FolioPlay</strong> ("the App") is a local file organizer, Wi-Fi PC backup utility, and media player for Android and iOS designed with a strict privacy-first architecture.</p>
       <ul>
         <li><strong>Your Files &amp; Media:</strong> FolioPlay never uploads, collects, or transmits your photos, videos, audio, documents, or personal files to any developer or third-party cloud server. All transfers and streaming occur strictly over your local Wi-Fi network directly between your device and your own Windows PC running FolioPlay.</li>
-        <li><strong>Location Data:</strong> FolioPlay does not request location permissions and does not collect GPS location or Wi-Fi SSID names.</li>
-        <li><strong>Billing &amp; Purchases:</strong> Pro Monthly (<code>pro_monthly</code>) and Pro Lifetime (<code>pro_lifetime</code>) purchases are processed securely by Google Play Billing (or Apple App Store). The developer never accesses or stores payment card details.</li>
-        <li><strong>Permissions:</strong> Media read permissions are used solely for local browsing, playback, local Wi-Fi PC backup, and user-confirmed Trash cleanup. Local network permissions are used solely for LAN discovery (mDNS/UDP) and direct PC communication. Notifications and Foreground Services are used for transfer status and screen-off audio playback.</li>
-        <li><strong>Local Storage &amp; Deletion:</strong> All preferences, logs, and clip playlists stay exclusively on your device and are permanently deleted upon uninstalling the app.</li>
-        <li><strong>Contact:</strong> Please reach out via the developer support email listed on the Google Play Store page.</li>
+        <li><strong>Location &amp; Tracking:</strong> FolioPlay does not request location permissions, does not collect GPS location or Wi-Fi SSID names, and does not use third-party analytics, advertising SDKs, or cross-app tracking.</li>
+        <li><strong>Billing &amp; Purchases:</strong> Pro Monthly (<code>pro_monthly</code>) and Pro Lifetime (<code>pro_lifetime</code>) purchases and purchase restorations are processed securely by Google Play Billing or the Apple App Store (In-App Purchase). The developer never accesses or stores payment card details.</li>
+        <li><strong>Permissions:</strong> Media and Photo Library permissions (Android media read permissions / iOS Photos &amp; Files access) are used solely for local browsing, playback, local Wi-Fi PC backup, and user-confirmed cleanup. Local Network permissions (Bonjour / mDNS / UDP) are used solely for LAN discovery and direct PC communication. Notifications and background modes are used solely for transfer status updates and screen-off audio playback.</li>
+        <li><strong>Local Storage &amp; Deletion:</strong> No user account is required and no personal data is stored on developer servers. All preferences, logs, and clip playlists stay exclusively on your device and are permanently deleted upon uninstalling the app.</li>
+        <li><strong>Contact &amp; Support:</strong> Please reach out via the developer support contact listed on Google Play / Apple App Store, or through the <a href="https://github.com/Riio-ASteRism/FolioPlay/issues" target="_blank" rel="noopener">GitHub Support Page</a>.</li>
       </ul>
+      <p style="margin-top:24px;"><a href="./terms.html">利用規約・サブスクリプションについて / Terms of Use &amp; Subscriptions →</a></p>
     </div>
   </div>
 </body>
