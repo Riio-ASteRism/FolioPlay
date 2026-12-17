@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FolioPlay - スマホ＆PC統合ファイラー＆高機能ループ再生</title>
-  <meta name="description" content="自宅Wi-FiでスマホのデータをWindows PCへ安全に自動整理・バックアップ。PC内＆スマホ内の動画・音声をA-B区間ループやランダム枠メドレーで自由に再生できるプライベートクラウドアプリ。" />
+  <title>FolioPlay - スマホ＆PC統合ファイラー・ループ再生・ローカルモザイク編集</title>
+  <meta name="description" content="自宅Wi-FiでスマホのデータをWindows PCへSHA-256検証付きで自動整理・バックアップ。表示切替・一括リネーム・A-B区間ループ・ランダム枠メドレー・小窓(PiP)・ピンチ拡大記憶・端末内完結の写真＆動画モザイク文字入れまで1つでこなすオールインワンアプリ。" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <style>
     :root {
@@ -74,13 +74,18 @@
       box-shadow: 0 24px 64px rgba(56, 189, 248, 0.25);
     }
     .section-title { font-size: 22px; margin: 40px 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 20px;
     }
     .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
     .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .badge-new {
+      display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18); color: var(--accent);
+      font-size: 11px; font-weight: 700; vertical-align: middle;
+    }
     .download-box {
       background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(129,140,248,0.12));
       border: 1px solid rgba(56,189,248,0.32); border-radius: 18px;
@@ -120,9 +125,9 @@
 
     <section class="hero">
       <div>
-        <span class="pill" data-ja="14日間無料体験（クレカ不要）・12言語対応" data-en="14-Day Free Trial (No Card) · 12 Languages">14日間無料体験（クレカ不要）・12言語対応</span>
-        <h1 data-ja="スマホとPCをひとつに。整理・バックアップ・こだわりループ再生。" data-en="Phone & PC Unified. Safe Wi-Fi Backup, Filer & Precision Loop Player.">スマホとPCをひとつに。整理・バックアップ・こだわりループ再生。</h1>
-        <p class="lead" data-ja="自宅Wi-FiでスマホのデータをWindows PCへSHA-256検証付きで自動整理。PC内とスマホ内の動画・音声を、A-B区間ループ・ランダム枠メドレー・0.1〜3.0倍速で思いのままに再生できます。" data-en="Automatically organize phone files to your Windows PC over Wi-Fi with SHA-256 verification. Browse & stream both phone and PC media with A-B section loops, random-slot medleys, and 0.1x–3.0x speed.">自宅Wi-FiでスマホのデータをWindows PCへSHA-256検証付きで自動整理。PC内とスマホ内の動画・音声を、A-B区間ループ・ランダム枠メドレー・0.1〜3.0倍速で思いのままに再生できます。</p>
+        <span class="pill" data-ja="100%ローカル完結・14日間無料体験（クレカ不要）・12言語対応" data-en="100% Local · 14-Day Free Trial (No Card) · 12 Languages">100%ローカル完結・14日間無料体験（クレカ不要）・12言語対応</span>
+        <h1 data-ja="スマホとPCをひとつに。整理・再生・モザイク編集までこれ1本。" data-en="Phone &amp; PC Unified. Backup, Precision Player &amp; Local Privacy Editor.">スマホとPCをひとつに。整理・再生・モザイク編集までこれ1本。</h1>
+        <p class="lead" data-ja="自宅Wi-FiでスマホのデータをWindows PCへSHA-256検証付きで自動整理。表示切替・一括リネーム・A-Bループ・ランダム枠メドレー・小窓(PiP)・ピンチ拡大記憶に加え、写真＆動画のローカルモザイク・文字入れまで外部クラウドなしで完結します。" data-en="Safely organize phone files to your Windows PC over home Wi-Fi with SHA-256 verification. Enjoy explorer-style views, batch rename, A-B loops, random-slot medleys, Picture-in-Picture, saved pinch-zoom, and 100% on-device photo &amp; video mosaic/text editing.">自宅Wi-FiでスマホのデータをWindows PCへSHA-256検証付きで自動整理。表示切替・一括リネーム・A-Bループ・ランダム枠メドレー・小窓(PiP)・ピンチ拡大記憶に加え、写真＆動画のローカルモザイク・文字入れまで外部クラウドなしで完結します。</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#pc-download" data-ja="💻 Windows PC版（無料）を入手" data-en="💻 Get Windows PC Receiver (Free)">💻 Windows PC版（無料）を入手</a>
           <a class="btn btn-outline" href="#pricing" data-ja="📱 Android / iOS アプリ（Google Play・App Store）" data-en="📱 Mobile App (Google Play &amp; App Store)">📱 Android / iOS アプリ（Google Play・App Store）</a>
@@ -133,31 +138,38 @@
       </div>
     </section>
 
-    <h2 class="section-title" id="features" data-ja="主な機能" data-en="Key Features">主な機能</h2>
+    <h2 class="section-title" id="features" data-ja="FolioPlayでできること" data-en="What You Can Do with FolioPlay">FolioPlayでできること</h2>
     <div class="grid">
       <div class="card">
         <h3 data-ja="🔒 SHA-256検証＆一括ゴミ箱移動" data-en="🔒 SHA-256 Verified Safe Backup">🔒 SHA-256検証＆一括ゴミ箱移動</h3>
-        <p data-ja="PC側でデータ完全一致を確認したファイルだけをスマホ標準のゴミ箱へ1タップ移動。外部クラウドを一切使わず自宅Wi-Fi内で完結します。" data-en="Only files verified byte-for-byte with SHA-256 on your PC are queued for one-tap Trash cleanup. 100% local Wi-Fi—zero external servers.">PC側でデータ完全一致を確認したファイルだけをスマホ標準のゴミ箱へ1タップ移動。外部クラウドを一切使わず自宅Wi-Fi内で完結します。</p>
+        <p data-ja="スケジュール自動転送や手動実行でスマホのデータをWindows PCへ安全にバックアップ。PC側でデータ完全一致を確認できたファイルだけをスマホ標準のゴミ箱へ1タップ移動し、空き容量を確保できます。外部サーバーは一切使いません。" data-en="Back up phone files to your Windows PC automatically or on demand. Only files verified byte-for-byte via SHA-256 on your PC are queued for one-tap system Trash cleanup—100% over local Wi-Fi with zero cloud uploads.">スケジュール自動転送や手動実行でスマホのデータをWindows PCへ安全にバックアップ。PC側でデータ完全一致を確認できたファイルだけをスマホ標準のゴミ箱へ1タップ移動し、空き容量を確保できます。外部サーバーは一切使いません。</p>
       </div>
       <div class="card">
-        <h3 data-ja="📂 スマホ＆PC 統合ファイラー" data-en="📂 Unified Phone & PC Filer">📂 スマホ＆PC 統合ファイラー</h3>
-        <p data-ja="スマホ内のデータもPC内の保存データも1アプリで閲覧・検索・フォルダ作成・保存先変更。スマホ容量を使わずPC動画をそのままストリーミング再生。" data-en="Browse, search, create folders, and move files across both your phone and PC library in one app—stream PC videos directly without using phone storage.">スマホ内のデータもPC内の保存データも1アプリで閲覧・検索・フォルダ作成・保存先変更。スマホ容量を使わずPC動画をそのままストリーミング再生。</p>
+        <h3 data-ja="📂 スマホ＆PC 統合ファイラー＆一括整理" data-en="📂 Unified Phone &amp; PC Filer + Batch Rename">📂 スマホ＆PC 統合ファイラー＆一括整理</h3>
+        <p data-ja="スマホ内もPC内も1アプリで閲覧・検索・フォルダ作成・移動。詳細／小・中・大アイコンの表示切替、6種の並び替え（名前・日付昇降順・種類・サイズ・長さ）、現在の並び順に沿った連番一括リネーム（例：名前.1, 名前.2…）に対応。PC動画も容量消費なしでストリーミング再生できます。" data-en="Browse, search, and organize both phone and PC folders in one app. Switch between Details / Small / Medium / Large icon views, sort 6 ways (name, date asc/desc, type, size, duration), batch-rename selected files in sort order, and stream PC videos directly.">スマホ内もPC内も1アプリで閲覧・検索・フォルダ作成・移動。詳細／小・中・大アイコンの表示切替、6種の並び替え（名前・日付昇降順・種類・サイズ・長さ）、現在の並び順に沿った連番一括リネーム（例：名前.1, 名前.2…）に対応。PC動画も容量消費なしでストリーミング再生できます。</p>
       </div>
       <div class="card">
-        <h3 data-ja="🔁 A-B区間ループ＆ランダム枠メドレー" data-en="🔁 A-B Loops & Random-Slot Medleys">🔁 A-B区間ループ＆ランダム枠メドレー</h3>
-        <p data-ja="好きな区間だけを集めた非破壊クリップ集や、実ファイル切り出し保存に対応。「1〜4は固定、5はE〜Gからランダム」のような毎周再抽選ループも組めます。" data-en="Save non-destructive A-B clip medleys or export trimmed files. Build playlists with fixed slots plus random pools that re-roll every round.">好きな区間だけを集めた非破壊クリップ集や、実ファイル切り出し保存に対応。「1〜4は固定、5はE〜Gからランダム」のような毎周再抽選ループも組めます。</p>
+        <h3 data-ja="🎨 端末内完結の写真・動画モザイク＆文字入れ" data-en="🎨 100% Local Photo &amp; Video Mosaic + Text">🎨 端末内完結の写真・動画モザイク＆文字入れ</h3>
+        <p data-ja="写真は四角モザイク／指なぞりモザイク＋文字入れ、動画は指定位置への固定モザイク枠＆簡易テキストを「開始〜終了時間」指定で複数配置し、端末内GPUでそのままMP4書き出し。IPアドレスや個人情報を隠したいデモ動画・共有ファイルもクラウド送信ゼロで別名保存できます。" data-en="Edit photos with rectangular or freehand brush mosaics and styled text. For videos, place fixed-position mosaic boxes and simple text overlays with exact start–end time ranges and export locally to MP4—ideal for hiding IP addresses or personal details with zero cloud uploads.">写真は四角モザイク／指なぞりモザイク＋文字入れ、動画は指定位置への固定モザイク枠＆簡易テキストを「開始〜終了時間」指定で複数配置し、端末内GPUでそのままMP4書き出し。IPアドレスや個人情報を隠したいデモ動画・共有ファイルもクラウド送信ゼロで別名保存できます。</p>
       </div>
       <div class="card">
-        <h3 data-ja="⚡ 0.1〜3.0倍速・全画面・カスタムサムネ" data-en="⚡ 0.1x–3.0x Speed, Fullscreen & Custom Covers">⚡ 0.1〜3.0倍速・全画面・カスタムサムネ</h3>
-        <p data-ja="0.05刻み・数値直接指定の再生速度、縦横＆全画面切替、動画の好きな場面をサムネ指定、音声へのカバー画像追加、画面オフ再生に対応。" data-en="Fine-grained 0.1x–3.0x speed, portrait/landscape fullscreen, video frame thumbnails, custom audio cover art, and screen-off background audio.">0.05刻み・数値直接指定の再生速度、縦横＆全画面切替、動画の好きな場面をサムネ指定、音声へのカバー画像追加、画面オフ再生に対応。</p>
+        <h3 data-ja="🔁 A-B区間ループ＆自由なランダム枠メドレー" data-en="🔁 A-B Loops &amp; Dynamic Random-Slot Medleys">🔁 A-B区間ループ＆自由なランダム枠メドレー</h3>
+        <p data-ja="好きな区間だけを集めた非破壊クリップ集や、A-B区間の実ファイル切り出し保存に対応。「固定」と「ランダム枠（枠1・枠2…と必要に応じて自動拡張）」を自由に組み合わせて、毎周再抽選されるメドレー再生を組めます。" data-en="Build non-destructive A-B clip playlists or export real trimmed clips. Mix Fixed tracks with expandable Random Slots (Pool 1, Pool 2, …) that re-roll fresh picks every round.">好きな区間だけを集めた非破壊クリップ集や、A-B区間の実ファイル切り出し保存に対応。「固定」と「ランダム枠（枠1・枠2…と必要に応じて自動拡張）」を自由に組み合わせて、毎周再抽選されるメドレー再生を組めます。</p>
+      </div>
+      <div class="card">
+        <h3 data-ja="🎬 ピンチ拡大記憶・小窓(PiP)・片手操作プレイヤー" data-en="🎬 Saved Pinch-Zoom, PiP &amp; One-Handed Player">🎬 ピンチ拡大記憶・小窓(PiP)・片手操作プレイヤー</h3>
+        <p data-ja="縦横どちらの動画も画面上限までフィット表示し、2本指ピンチ拡大（最大5倍）と表示位置を動画ごとに自動記憶。小窓再生（PiP）、片手で押しやすい下部操作バー、0.1〜3.0倍速、単発再生時の終了自動停止、画面オフ音声再生＆音声カバー画像追加にも対応。" data-en="Videos auto-fit to screen bounds with 2-finger pinch zoom (up to 5x) and per-video saved zoom position. Includes Picture-in-Picture, thumb-friendly bottom controls, 0.1x–3.0x speed, stop-at-end single playback, background audio, and custom audio cover art.">縦横どちらの動画も画面上限までフィット表示し、2本指ピンチ拡大（最大5倍）と表示位置を動画ごとに自動記憶。小窓再生（PiP）、片手で押しやすい下部操作バー、0.1〜3.0倍速、単発再生時の終了自動停止、画面オフ音声再生＆音声カバー画像追加にも対応。</p>
+      </div>
+      <div class="card">
+        <h3 data-ja="⚡ QRかんたん連携＆PC双方向ファイル送受信" data-en="⚡ Instant QR Pairing &amp; Two-Way PC Transfer">⚡ QRかんたん連携＆PC双方向ファイル送受信</h3>
+        <p data-ja="無料のWindows PC用ソフト（FolioPlay.exe）を起動してQRコードを読み取るだけで接続完了。IPアドレスが変わってもmDNS/UDPで自動再発見し、スマホからの即共有送信やPC側Outboxからの逆送信もスムーズに行えます。" data-en="Launch the free Windows receiver (FolioPlay.exe) and scan the QR code to pair instantly. Automatic LAN rediscovery (mDNS/UDP) handles IP changes, with instant Share-to-PC and PC-to-phone Outbox transfer.">無料のWindows PC用ソフト（FolioPlay.exe）を起動してQRコードを読み取るだけで接続完了。IPアドレスが変わってもmDNS/UDPで自動再発見し、スマホからの即共有送信やPC側Outboxからの逆送信もスムーズに行えます。</p>
       </div>
     </div>
 
     <div class="download-box" id="pc-download">
       <h2 style="margin-top:0;" data-ja="Windows PC用レシーバーソフト（無料）" data-en="Windows PC Receiver (Free)">Windows PC用レシーバーソフト（無料）</h2>
-      <p style="color:var(--muted);margin-top:0;" data-ja="Windows 10 / 11（64bit）対応・単一実行ファイル（FolioPlay.exe）。インストール不要でダブルクリックするだけで起動し、QRコードでスマホとペアリングできます。" data-en="For Windows 10 / 11 (64-bit). Single standalone executable (FolioPlay.exe)—no installer needed. Launch and scan the QR code from your phone.">Windows 10 / 11（64bit）対応・単一実行ファイル（FolioPlay.exe）。インストール不要でダブルクリックするだけで起動し、QRコードでスマホとペアリングできます。</p>
+      <p style="color:var(--muted);margin-top:0;" data-ja="Windows 10 / 11（64bit）対応・単一実行ファイル（FolioPlay.exe）。インストール不要でダブルクリックするだけで起動し、QRコードでスマホとペアリングできます。動画の冒頭サムネイルや再生時間取得にも標準対応しています。" data-en="For Windows 10 / 11 (64-bit). Single standalone executable (FolioPlay.exe)—no installer needed. Launch, scan the QR code from your phone, and enjoy built-in video thumbnails and duration indexing.">Windows 10 / 11（64bit）対応・単一実行ファイル（FolioPlay.exe）。インストール不要でダブルクリックするだけで起動し、QRコードでスマホとペアリングできます。動画の冒頭サムネイルや再生時間取得にも標準対応しています。</p>
       <div class="cta-row">
-        <!-- Replace the href below with your GitHub Releases URL once uploaded -->
         <a class="btn btn-primary" href="https://github.com/Riio-ASteRism/FolioPlay/releases/latest" target="_blank" rel="noopener" data-ja="⬇ FolioPlay.exe をダウンロード（GitHub Releases）" data-en="⬇ Download FolioPlay.exe (GitHub Releases)">⬇ FolioPlay.exe をダウンロード（GitHub Releases）</a>
       </div>
       <div class="note" data-ja="※ Windows で「Windows によって PC が保護されました（SmartScreen）」と表示された場合は、「詳細情報」→「実行」をクリックして起動してください。初回起動時にファイアウォール警告が出たら「プライベート ネットワーク」にチェックを入れて許可してください。" data-en="Note: If Windows SmartScreen appears on first launch, click 'More info' → 'Run anyway'. When Windows Firewall prompts, allow access on 'Private networks'.">
@@ -170,7 +182,7 @@
       <div class="card">
         <h3 data-ja="無料プラン（ずっと無料）" data-en="Free Tier (Forever)">無料プラン（ずっと無料）</h3>
         <div class="price">¥0</div>
-        <p data-ja="PC内・スマホ内のフォルダ閲覧、画像拡大表示、単発の動画・音声再生は期間無制限で無料。さらに初回14日間は全Pro機能をクレカ不要でお試しいただけます。" data-en="Browse PC & phone folders, zoom images, and play single videos/audio free forever. Includes a 14-day full Pro trial with no card required.">PC内・スマホ内のフォルダ閲覧、画像拡大表示、単発の動画・音声再生は期間無制限で無料。さらに初回14日間は全Pro機能をクレカ不要でお試しいただけます。</p>
+        <p data-ja="PC内・スマホ内のフォルダ閲覧、表示切替・ソート、画像拡大表示、単発の動画・音声再生（小窓PiP・ピンチ拡大対応）、写真・動画のローカルモザイク＆文字入れはずっと無料。初回14日間は全Pro機能もクレカ不要でお試しいただけます。" data-en="Folder browsing, view/sort modes, image viewer, single video/audio playback (with PiP &amp; pinch-zoom), and local photo/video mosaic &amp; text editing are free forever. Includes a 14-day full Pro trial with no card required.">PC内・スマホ内のフォルダ閲覧、表示切替・ソート、画像拡大表示、単発の動画・音声再生（小窓PiP・ピンチ拡大対応）、写真・動画のローカルモザイク＆文字入れはずっと無料。初回14日間は全Pro機能もクレカ不要でお試しいただけます。</p>
       </div>
       <div class="card">
         <h3 data-ja="Pro 月額プラン" data-en="Pro Monthly">Pro 月額プラン</h3>
